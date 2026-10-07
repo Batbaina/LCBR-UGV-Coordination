@@ -378,11 +378,63 @@ void writeSolutionYaml(std::ostream &out,
   out << "schedule:" << std::endl;
   for (size_t a = 0; a < solution.size(); ++a) {
     out << "  agent" << a << ":" << std::endl;
-    for (const auto &state : solution[a].states) {
+
+    const auto &states = solution[a].states;
+    const auto &actions = solution[a].actions;
+
+    if (!states.empty() && actions.size() + 1 != states.size()) {
+      throw std::runtime_error(
+          "Invalid PlanResult: expected actions.size() + 1 == states.size()");
+    }
+
+    for (size_t k = 0; k < states.size(); ++k) {
+      const auto &state = states[k];
+
       out << "    - x: " << state.first.x << std::endl
           << "      y: " << state.first.y << std::endl
           << "      yaw: " << state.first.yaw << std::endl
           << "      t: " << state.first.time << std::endl;
+
+      if (k < actions.size()) {
+        const int action = actions[k].first;
+        const double transitionCost = actions[k].second;
+
+        const char *motion = "unknown";
+
+        switch (action) {
+          case 0:
+            motion = "forward_straight";
+            break;
+          case 1:
+            motion = "forward_turn_pos";
+            break;
+          case 2:
+            motion = "forward_turn_neg";
+            break;
+          case 3:
+            motion = "reverse_straight";
+            break;
+          case 4:
+            motion = "reverse_turn_neg";
+            break;
+          case 5:
+            motion = "reverse_turn_pos";
+            break;
+          case 6:
+            motion = "wait";
+            break;
+          default:
+            throw std::runtime_error(
+                "Invalid action in PlanResult while writing YAML");
+        }
+
+        out << "      action: " << action << std::endl
+            << "      motion: " << motion << std::endl
+            << "      transition_cost: " << transitionCost << std::endl;
+      } else {
+        out << "      action: -1" << std::endl
+            << "      motion: goal" << std::endl;
+      }
     }
   }
 }
