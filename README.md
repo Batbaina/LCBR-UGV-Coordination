@@ -1,5 +1,11 @@
 # LCBR — Local Conflict-Based Trajectory Repair
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.47115-b31b1b.svg)](https://arxiv.org/abs/2612.47115)
+
+**Paper accepted at the 105th IEEE Vehicular Technology Conference (VTC2027-Spring).**
+
+**Paper:** [Local Conflict-Based Trajectory Repair for Coordinating Fleets of Car-Like Unmanned Ground Vehicles](https://arxiv.org/abs/2612.47115)
+
 This repository provides the implementation of **Local Conflict-Based Trajectory Repair (LCBR)** for coordinating fleets of Ackermann-steered unmanned ground vehicles (UGVs).
 
 LCBR is a localized low-level replanning mechanism for **Car-Like Conflict-Based Search (CL-CBS)**. Instead of replanning the complete trajectory of a constrained vehicle after every detected conflict, LCBR first attempts to repair only a bounded temporal segment around the conflict while preserving the unaffected portions of the trajectory. Full-horizon SHA* replanning is retained as fallback whenever local repair is infeasible or inapplicable.
@@ -329,18 +335,35 @@ The Gazebo experiments are intended as **qualitative execution validation**, not
 
 ---
 
----
-
 ## Citation
 
-Citation metadata for this software is provided in [`CITATION.cff`](CITATION.cff).
-
-Associated manuscript:
+If you use LCBR or this repository in your research, please cite the following paper:
 
 > **Local Conflict-Based Trajectory Repair for Coordinating Fleets of Car-Like Unmanned Ground Vehicles**  
-> Batbaina Guikoura, Daniel Bonilla Licea, and Giuseppe Silano.
+> Batbaina Guikoura, Daniel Bonilla Licea, and Giuseppe Silano.  
+> Accepted at the 105th IEEE Vehicular Technology Conference (VTC2027-Spring).
 
-The manuscript is currently under submission. Publication metadata will be added after acceptance.
+**arXiv:** https://arxiv.org/abs/2612.47115
+
+### BibTeX
+
+```bibtex
+@article{guikoura2026lcbr,
+  title   = {Local Conflict-Based Trajectory Repair for Coordinating Fleets of Car-Like Unmanned Ground Vehicles},
+  author  = {Guikoura, Batbaina and Bonilla Licea, Daniel and Silano, Giuseppe},
+  journal = {arXiv preprint arXiv:2612.47115},
+  year    = {2026},
+  eprint  = {2612.47115},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url     = {https://arxiv.org/abs/2612.47115},
+  note    = {Accepted at IEEE VTC2027-Spring}
+}
+```
+
+Citation metadata for this software is also provided in [`CITATION.cff`](CITATION.cff).
+
+The final publication reference and IEEE DOI will be added once the paper is available on IEEE Xplore.
 
 ---
 
