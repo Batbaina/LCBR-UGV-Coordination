@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite this repository."
+message: "If you use this software in your research, please cite the associated paper."
 title: "LCBR: Local Conflict-Based Trajectory Repair for Multi-UGV Coordination"
 type: software
 
@@ -12,6 +12,22 @@ authors:
     given-names: "Giuseppe"
 
 license: MIT
+
+preferred-citation:
+  type: article
+  title: "Local Conflict-Based Trajectory Repair for Coordinating Fleets of Car-Like Unmanned Ground Vehicles"
+  authors:
+    - family-names: "Guikoura"
+      given-names: "Batbaina"
+    - family-names: "Bonilla Licea"
+      given-names: "Daniel"
+    - family-names: "Silano"
+      given-names: "Giuseppe"
+  journal: "arXiv preprint arXiv:2612.47115"
+  year: 2026
+  doi: "10.48550/arXiv.2612.47115"
+  url: "https://arxiv.org/abs/2612.47115"
+  notes: "Accepted at the 105th IEEE Vehicular Technology Conference (VTC2027-Spring)."
 
 references:
   - type: article
